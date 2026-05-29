@@ -16,26 +16,25 @@ El flujo general del proyecto es:
 
 SMILES → Molécula procesada con RDKit → Descriptores químicos → Modelo predictivo → Predicción de solubilidad
 
-##Tecnologías principales
-Python
-RDKit
-pandas
-NumPy
-scikit-learn
-matplotlib / seaborn
-Jupyter Notebook
-Modelos considerados
+## Tecnologías principales
+- Python
+- RDKit
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib / seaborn
+- Jupyter Notebook
 
-##Modelos Planteados
+## Modelos Planteados
 
-Regresión Lineal
-Random Forest Regressor
-Gradient Boosting Regressor
-XGBoost Regressor
-Support Vector Regression
-K-Nearest Neighbors Regressor
-MLP Regressor
+- Regresión Lineal
+- Random Forest Regressor
+- Gradient Boosting Regressor
+- XGBoost Regressor
+- Support Vector Regression
+- K-Nearest Neighbors Regressor
+- MLP Regressor
 
-##Valor del proyecto
+## Valor del proyecto
 
 Este proyecto no busca reemplazar la validación experimental de laboratorio. Su propósito es explorar cómo los modelos computacionales pueden servir como una herramienta preliminar para analizar moléculas, detectar patrones estructurales y apoyar la toma de decisiones en etapas iniciales de investigación química.
