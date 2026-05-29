@@ -14,5 +14,28 @@ Evaluar si las representaciones SMILES y los descriptores moleculares derivados 
 
 El flujo general del proyecto es:
 
-```text
-SMILES → molécula procesada con RDKit → descriptores químicos → modelo predictivo → predicción de solubilidad
+SMILES → Molécula procesada con RDKit → Descriptores químicos → Modelo predictivo → Predicción de solubilidad
+
+##Tecnologías principales
+Python
+RDKit
+pandas
+NumPy
+scikit-learn
+matplotlib / seaborn
+Jupyter Notebook
+Modelos considerados
+
+##Modelos Planteados
+
+Regresión Lineal
+Random Forest Regressor
+Gradient Boosting Regressor
+XGBoost Regressor
+Support Vector Regression
+K-Nearest Neighbors Regressor
+MLP Regressor
+
+##Valor del proyecto
+
+Este proyecto no busca reemplazar la validación experimental de laboratorio. Su propósito es explorar cómo los modelos computacionales pueden servir como una herramienta preliminar para analizar moléculas, detectar patrones estructurales y apoyar la toma de decisiones en etapas iniciales de investigación química.
