@@ -1,0 +1,363 @@
+{
+  "shape": [
+    9982,
+    26
+  ],
+  "columns": [
+    "ID",
+    "Name",
+    "InChI",
+    "InChIKey",
+    "SMILES",
+    "Solubility",
+    "SD",
+    "Ocurrences",
+    "Group",
+    "MolWt",
+    "MolLogP",
+    "MolMR",
+    "HeavyAtomCount",
+    "NumHAcceptors",
+    "NumHDonors",
+    "NumHeteroatoms",
+    "NumRotatableBonds",
+    "NumValenceElectrons",
+    "NumAromaticRings",
+    "NumSaturatedRings",
+    "NumAliphaticRings",
+    "RingCount",
+    "TPSA",
+    "LabuteASA",
+    "BalabanJ",
+    "BertzCT"
+  ],
+  "dtypes": {
+    "ID": "object",
+    "Name": "object",
+    "InChI": "object",
+    "InChIKey": "object",
+    "SMILES": "object",
+    "Solubility": "float64",
+    "SD": "float64",
+    "Ocurrences": "int64",
+    "Group": "object",
+    "MolWt": "float64",
+    "MolLogP": "float64",
+    "MolMR": "float64",
+    "HeavyAtomCount": "float64",
+    "NumHAcceptors": "float64",
+    "NumHDonors": "float64",
+    "NumHeteroatoms": "float64",
+    "NumRotatableBonds": "float64",
+    "NumValenceElectrons": "float64",
+    "NumAromaticRings": "float64",
+    "NumSaturatedRings": "float64",
+    "NumAliphaticRings": "float64",
+    "RingCount": "float64",
+    "TPSA": "float64",
+    "LabuteASA": "float64",
+    "BalabanJ": "float64",
+    "BertzCT": "float64"
+  },
+  "missing_values": {},
+  "n_duplicated_rows": 9981,
+  "n_duplicated_inchikey": 0,
+  "n_duplicated_smiles": 0,
+  "outlier_counts_iqr": {
+    "MolWt": 488,
+    "MolLogP": 701,
+    "MolMR": 455,
+    "HeavyAtomCount": 480,
+    "NumHAcceptors": 748,
+    "NumHDonors": 188,
+    "NumHeteroatoms": 712,
+    "NumRotatableBonds": 609,
+    "NumValenceElectrons": 504,
+    "NumAromaticRings": 115,
+    "NumSaturatedRings": 1733,
+    "NumAliphaticRings": 479,
+    "RingCount": 223,
+    "TPSA": 472,
+    "LabuteASA": 512,
+    "BalabanJ": 1267,
+    "BertzCT": 441,
+    "Solubility": 82
+  },
+  "shape_after_cleaning": [
+    9982,
+    26
+  ],
+  "group_value_counts": {
+    "G1": 7746,
+    "G3": 1182,
+    "G5": 636,
+    "G2": 235,
+    "G4": 183
+  },
+  "describe_solubility": {
+    "count": 9982.0,
+    "mean": -2.8899088047869865,
+    "std": 2.368154448407012,
+    "min": -13.1719,
+    "25%": -4.326325000000001,
+    "50%": -2.61817341795,
+    "75%": -1.209734682775,
+    "max": 2.1376816201
+  },
+  "correlation_with_target": {
+    "Solubility": 1.0,
+    "NumHDonors": 0.19306604509601352,
+    "TPSA": 0.11166219027025359,
+    "NumHAcceptors": 0.04002007328089709,
+    "BalabanJ": 0.03732857284079884,
+    "NumSaturatedRings": -0.03779417423105988,
+    "NumHeteroatoms": -0.040431575123545456,
+    "NumAliphaticRings": -0.08770609503395929,
+    "NumRotatableBonds": -0.22203982667133798,
+    "BertzCT": -0.2894029533263806,
+    "RingCount": -0.3295992378139805,
+    "NumAromaticRings": -0.3432574527741539,
+    "NumValenceElectrons": -0.34636866649848846,
+    "LabuteASA": -0.349496898998708,
+    "HeavyAtomCount": -0.3527484760065066,
+    "MolWt": -0.36803163616888107,
+    "MolMR": -0.4244523201805442,
+    "MolLogP": -0.6085800889817727
+  },
+  "quantile_cutoffs": {
+    "terc1": -3.6518876662000013,
+    "terc2": -1.6935000000000031
+  },
+  "class_balance": {
+    "Alta": 3328,
+    "Media": 3327,
+    "Baja": 3327
+  },
+  "kmeans_metrics": {
+    "k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inertia": [
+      124043.79918288896,
+      103215.07344621023,
+      94164.66219609811,
+      85333.38533560543,
+      79396.84013009857,
+      73943.8836534436,
+      69882.90847714576
+    ],
+    "silhouette": [
+      0.6367435212834632,
+      0.2926396985352178,
+      0.2752199711701648,
+      0.2509127190492109,
+      0.270685082196353,
+      0.2727372950794351,
+      0.2083115428031999
+    ],
+    "davies_bouldin": [
+      1.0360662006653358,
+      1.3984588094660253,
+      1.2990724394099369,
+      1.3283873154940733,
+      1.2830594055880538,
+      1.249394739325633,
+      1.3586005218382016
+    ],
+    "calinski_harabasz": [
+      3672.8075660037794,
+      3213.654800450248,
+      2667.7799426181264,
+      2465.816536768331,
+      2269.127308699017,
+      2152.775694228448,
+      2035.0765839378203
+    ]
+  },
+  "best_k": 2,
+  "cluster_profile": {
+    "MolWt": {
+      "0": 236.31,
+      "1": 776.41
+    },
+    "MolLogP": {
+      "0": 1.92,
+      "1": 2.94
+    },
+    "MolMR": {
+      "0": 59.47,
+      "1": 189.87
+    },
+    "HeavyAtomCount": {
+      "0": 15.33,
+      "1": 51.72
+    },
+    "NumHAcceptors": {
+      "0": 2.98,
+      "1": 11.93
+    },
+    "NumHDonors": {
+      "0": 0.98,
+      "1": 3.3
+    },
+    "NumHeteroatoms": {
+      "0": 4.52,
+      "1": 16.48
+    },
+    "NumRotatableBonds": {
+      "0": 3.48,
+      "1": 13.99
+    },
+    "NumValenceElectrons": {
+      "0": 83.62,
+      "1": 272.68
+    },
+    "NumAromaticRings": {
+      "0": 0.93,
+      "1": 3.36
+    },
+    "NumSaturatedRings": {
+      "0": 0.27,
+      "1": 0.68
+    },
+    "NumAliphaticRings": {
+      "0": 0.4,
+      "1": 1.3
+    },
+    "RingCount": {
+      "0": 1.33,
+      "1": 4.66
+    },
+    "TPSA": {
+      "0": 53.74,
+      "1": 208.9
+    },
+    "LabuteASA": {
+      "0": 95.89,
+      "1": 327.6
+    },
+    "BalabanJ": {
+      "0": 2.48,
+      "1": 0.94
+    },
+    "BertzCT": {
+      "0": 381.25,
+      "1": 1912.99
+    },
+    "Solubility": {
+      "0": -2.83,
+      "1": -3.94
+    }
+  },
+  "cluster_sizes": {
+    "0": 9421,
+    "1": 561
+  },
+  "regression_results": {
+    "Random Forest": {
+      "MAE": 0.7479,
+      "MSE": 1.1854,
+      "RMSE": 1.0887,
+      "R2": 0.7815
+    },
+    "SVR": {
+      "MAE": 0.7965,
+      "MSE": 1.2999,
+      "RMSE": 1.1401,
+      "R2": 0.7604
+    },
+    "Gradient Boosting": {
+      "MAE": 0.8342,
+      "MSE": 1.357,
+      "RMSE": 1.1649,
+      "R2": 0.7498
+    },
+    "KNN Regressor": {
+      "MAE": 0.8608,
+      "MSE": 1.4838,
+      "RMSE": 1.2181,
+      "R2": 0.7265
+    },
+    "Linear Regression": {
+      "MAE": 1.2089,
+      "MSE": 2.7206,
+      "RMSE": 1.6494,
+      "R2": 0.4985
+    }
+  },
+  "rf_feature_importance": {
+    "MolLogP": 0.6497,
+    "BertzCT": 0.072,
+    "MolWt": 0.0469,
+    "BalabanJ": 0.0405,
+    "MolMR": 0.0374,
+    "TPSA": 0.0328,
+    "LabuteASA": 0.0229,
+    "NumRotatableBonds": 0.0173,
+    "NumHeteroatoms": 0.0173,
+    "NumValenceElectrons": 0.0164,
+    "NumHAcceptors": 0.0105,
+    "NumHDonors": 0.0082,
+    "HeavyAtomCount": 0.0071,
+    "NumAromaticRings": 0.0042,
+    "Group_G4": 0.0037
+  },
+  "linear_coefficients": {
+    "HeavyAtomCount": -6.745,
+    "NumValenceElectrons": 4.928,
+    "BertzCT": 2.606,
+    "MolLogP": -1.507,
+    "MolMR": 1.051,
+    "NumHeteroatoms": -0.776,
+    "MolWt": -0.754,
+    "LabuteASA": -0.654,
+    "NumHAcceptors": 0.545,
+    "NumAromaticRings": -0.495,
+    "RingCount": -0.45,
+    "NumRotatableBonds": 0.315,
+    "NumHDonors": 0.226,
+    "NumSaturatedRings": 0.15,
+    "Group_G4": -0.14
+  },
+  "classification_results": {
+    "Random Forest": {
+      "Accuracy": 0.7822,
+      "Precision": 0.7824,
+      "Recall": 0.7821,
+      "F1": 0.7822
+    },
+    "SVM": {
+      "Accuracy": 0.7516,
+      "Precision": 0.759,
+      "Recall": 0.7516,
+      "F1": 0.754
+    },
+    "Gradient Boosting": {
+      "Accuracy": 0.7476,
+      "Precision": 0.751,
+      "Recall": 0.7476,
+      "F1": 0.7489
+    },
+    "KNN": {
+      "Accuracy": 0.7406,
+      "Precision": 0.7408,
+      "Recall": 0.7406,
+      "F1": 0.7407
+    },
+    "Logistic Regression": {
+      "Accuracy": 0.687,
+      "Precision": 0.6882,
+      "Recall": 0.687,
+      "F1": 0.6875
+    }
+  },
+  "best_regression_model": "Random Forest",
+  "best_classification_model": "Random Forest",
+  "n_final_dataset": 9982
+}

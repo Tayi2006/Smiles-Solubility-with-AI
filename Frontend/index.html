@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predicción de Patrones de Solubilidad Molecular</title>
+<meta name="description" content="Dashboard académico: predicción y análisis de solubilidad acuosa molecular con machine learning sobre AqSolDB.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+
+<!-- ================= NAVBAR ================= -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12 2 5 11.5 5 15.5C5 19.09 8.13 22 12 22C15.87 22 19 19.09 19 15.5C19 11.5 12 2 12 2Z" fill="#0a1d33"/></svg>
+      </span>
+      Solubility<span class="mono" style="color:var(--cyan)">DB</span>
+    </a>
+    <button class="nav-toggle-btn" id="navToggle" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="nav-link">Inicio</a></li>
+      <li><a href="#dataset" class="nav-link">Dataset</a></li>
+      <li><a href="#pipeline" class="nav-link">Pipeline</a></li>
+      <li><a href="#eda" class="nav-link">EDA</a></li>
+      <li><a href="#clustering" class="nav-link">Clustering</a></li>
+      <li><a href="#regresion" class="nav-link">Regresión</a></li>
+      <li><a href="#clasificacion" class="nav-link">Clasificación</a></li>
+      <li><a href="#interpretacion" class="nav-link">Interpretación</a></li>
+      <li><a href="#conclusiones" class="nav-link">Conclusiones</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo claro/oscuro">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Química computacional · Machine Learning</span>
+      <h1>Predicción de Patrones de <span>Solubilidad Molecular</span></h1>
+      <p class="hero-sub">Un pipeline de aprendizaje supervisado y no supervisado que traduce 17 descriptores moleculares 2D en predicciones y agrupamientos de solubilidad acuosa (LogS).</p>
+      <p class="hero-context">La solubilidad acuosa determina cómo una molécula interactúa con el agua — una propiedad crítica en el diseño de fármacos, biotecnología, materiales y formulaciones industriales. Este proyecto usa <strong>AqSolDB</strong>, un dataset curado de 9,982 compuestos, para estudiar qué descriptores estructurales explican y predicen ese comportamiento.</p>
+      <div class="hero-actions">
+        <a href="#regresion" class="btn btn-primary">Ver resultados</a>
+        <a href="#pipeline" class="btn btn-ghost">Ver metodología</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">9,982</div><div class="lbl">Compuestos</div></div>
+        <div class="hero-stat"><div class="num">17</div><div class="lbl">Descriptores 2D</div></div>
+        <div class="hero-stat"><div class="num">0.78</div><div class="lbl">R² (mejor modelo)</div></div>
+        <div class="hero-stat"><div class="num">79%</div><div class="lbl">Accuracy clasificación</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="scale-card">
+        <h3>Escala de solubilidad acuosa (LogS)</h3>
+        <p class="scale-caption">Cada punto representa una molécula real del dataset, posicionada según su lipofilicidad relativa.</p>
+        <div class="solubility-scale" id="heroScale">
+          <!-- markers injected by script.js -->
+        </div>
+        <div class="scale-labels">
+          <span><b>−13.2</b> LogS</span>
+          <span><b>+2.1</b> LogS</span>
+        </div>
+        <div class="scale-legend">
+          <div><span class="dot" style="background:var(--coral)"></span> Lipofílico / insoluble</div>
+          <div><span class="dot" style="background:var(--mint)"></span> Polar / soluble</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= DATASET ================= -->
+<section id="dataset">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 · Fuente de datos</span>
+      <h2>El dataset: AqSolDB</h2>
+      <p>Un conjunto de datos curado de solubilidad acuosa que integra y armoniza mediciones de nueve fuentes experimentales, con representaciones moleculares estandarizadas y descriptores 2D precalculados.</p>
+    </div>
+
+    <div class="grid grid-4 reveal">
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="metric">9,982</div>
+        <div class="metric-lbl">Moléculas curadas</div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="metric">Solubility</div>
+        <div class="metric-lbl">Variable objetivo (LogS)</div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17l4-10 3 7 3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="metric">Reg. + Clas.</div>
+        <div class="metric-lbl">Tipo de problema</div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div class="metric">17</div>
+        <div class="metric-lbl">Descriptores moleculares 2D</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 reveal" style="margin-top:20px;">
+      <div class="card">
+        <h4>Origen y curación</h4>
+        <p>Publicado en <em>Scientific Data</em> (Sorkun, Khetan &amp; Er) con la cápsula de curación reproducible alojada en Code Ocean. Cada compuesto conserva su identificador (SMILES, InChI, InChIKey) y un nivel de confiabilidad (<code>Group</code>: G1–G5) según cuántas fuentes coinciden en la medición.</p>
+      </div>
+      <div class="card">
+        <h4>Descriptores incluidos</h4>
+        <p>Peso molecular, lipofilicidad (LogP), área polar (TPSA), donadores/aceptores de puentes de hidrógeno, número de anillos, electrones de valencia y complejidad estructural (BertzCT), entre otros — todos calculados a partir de la estructura 2D de cada molécula.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:24px;">
+      <table>
+        <thead>
+          <tr><th>Solubility</th><th>MolWt</th><th>MolLogP</th><th>TPSA</th><th>NumHDonors</th><th>NumHAcceptors</th><th>RingCount</th><th>BertzCT</th><th>Group</th></tr>
+        </thead>
+        <tbody id="datasetSampleBody"><!-- filled by script.js --></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section id="pipeline" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 · Metodología</span>
+      <h2>Pipeline de análisis, de principio a fin</h2>
+      <p>Once pasos secuenciales — el orden importa: cada etapa prepara el terreno estadístico y químico para la siguiente.</p>
+    </div>
+    <div class="timeline" id="pipelineTimeline"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= EDA ================= -->
+<section id="eda">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 · Análisis exploratorio</span>
+      <h2>¿Cómo se distribuye la solubilidad?</h2>
+      <p>La variable <code>Solubility</code> (LogS) tiene una media de −2.89 y una fuerte asimetría hacia compuestos poco solubles.</p>
+    </div>
+
+    <div class="grid grid-4 reveal">
+      <div class="card"><div class="metric">−2.89</div><div class="metric-lbl">Media LogS</div></div>
+      <div class="card"><div class="metric">2.37</div><div class="metric-lbl">Desv. estándar</div></div>
+      <div class="card"><div class="metric">−0.61</div><div class="metric-lbl">Correl. MolLogP</div></div>
+      <div class="card"><div class="metric">0</div><div class="metric-lbl">Valores faltantes</div></div>
+    </div>
+
+    <div class="grid grid-2 reveal" style="margin-top:22px;">
+      <div class="chart-card" data-explain="distribution">
+        <h4>Distribución de Solubility (LogS)</h4>
+        <p class="chart-sub">Histograma sobre las 9,982 moléculas del dataset curado.</p>
+        <div class="chart-box"><canvas id="chartDist"></canvas></div>
+      </div>
+      <div class="chart-card" data-explain="correlation">
+        <h4>Correlación de descriptores con Solubility</h4>
+        <p class="chart-sub">Coeficiente de Pearson (r), ordenado por magnitud.</p>
+        <div class="chart-box"><canvas id="chartCorr"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 reveal" style="margin-top:20px; align-items:stretch;">
+      <div class="chart-card" data-explain="scatterLogP">
+        <h4>MolLogP vs. Solubility</h4>
+        <p class="chart-sub">Muestra de 400 moléculas — r = −0.61</p>
+        <div class="chart-box"><canvas id="chartScatter"></canvas></div>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+        <h4>Lectura química</h4>
+        <p>A mayor <strong>MolLogP</strong> (lipofilicidad), menor solubilidad acuosa: las moléculas afines a fases orgánicas interactúan peor con el agua. Es la correlación individual más fuerte del dataset (r = −0.61), muy por encima de <strong>TPSA</strong> (+0.11) o <strong>NumHDonors</strong> (+0.19), lo que sugiere que la lipofilicidad domina sobre la polaridad superficial en este conjunto de compuestos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLUSTERING ================= -->
+<section id="clustering" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 · Aprendizaje no supervisado</span>
+      <h2>Agrupamiento y visualización estructural</h2>
+      <p><strong>KMeans</strong> agrupa moléculas por similitud en sus 17 descriptores estandarizados; <strong>t-SNE</strong> proyecta esa misma estructura de alta dimensión en un mapa 2D para inspección visual.</p>
+    </div>
+
+    <div class="grid grid-4 reveal">
+      <div class="card"><div class="metric">k = 2</div><div class="metric-lbl">Mejor número de clusters</div></div>
+      <div class="card"><div class="metric">0.64</div><div class="metric-lbl">Silhouette score</div></div>
+      <div class="card"><div class="metric">1.04</div><div class="metric-lbl">Davies-Bouldin</div></div>
+      <div class="card"><div class="metric">3,673</div><div class="metric-lbl">Calinski-Harabasz</div></div>
+    </div>
+
+    <div class="grid grid-2 reveal" style="margin-top:22px;">
+      <div class="chart-card" data-explain="elbow">
+        <h4>Método del codo</h4>
+        <p class="chart-sub">Inercia intra-cluster para k = 2…8</p>
+        <div class="chart-box"><canvas id="chartElbow"></canvas></div>
+      </div>
+      <div class="chart-card" data-explain="silhouette">
+        <h4>Silhouette score por k</h4>
+        <p class="chart-sub">Mayor valor = clusters mejor separados</p>
+        <div class="chart-box"><canvas id="chartSilhouette"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" data-explain="tsne" style="margin-top:20px;">
+      <h4>Proyección t-SNE</h4>
+      <p class="chart-sub">350 moléculas, coloreadas por cluster de KMeans</p>
+      <div class="chart-box tall"><canvas id="chartTsne"></canvas></div>
+    </div>
+
+    <div class="card reveal" style="margin-top:20px;">
+      <h4 style="margin-bottom:10px;">Interpretación química de los clusters</h4>
+      <div id="clusterInterpretation"><!-- filled by script.js --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGRESION ================= -->
+<section id="regresion">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">05 · Modelado supervisado</span>
+      <h2>Regresión: predecir el valor continuo de LogS</h2>
+      <p><strong>MAE</strong> y <strong>RMSE</strong> miden el error promedio (más bajo = mejor); <strong>R²</strong> mide la proporción de varianza explicada (más cercano a 1 = mejor).</p>
+    </div>
+
+    <div class="grid grid-2 reveal" style="align-items:start;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Modelo</th><th>MAE</th><th>MSE</th><th>RMSE</th><th>R²</th></tr></thead>
+          <tbody id="regressionTableBody"><!-- filled by script.js --></tbody>
+        </table>
+      </div>
+      <div class="chart-card" data-explain="regressionR2">
+        <h4>Comparación de R² por modelo</h4>
+        <p class="chart-sub">Random Forest explica el 78% de la varianza de Solubility</p>
+        <div class="chart-box"><canvas id="chartRegR2"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:20px; display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
+      <div class="card-icon" style="background:var(--mint); flex-shrink:0;">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#06331f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h4>Mejor modelo: Random Forest Regressor</h4>
+        <p>R² = 0.78 · RMSE = 1.09 LogS · MAE = 0.75 LogS. Supera con margen a la Regresión Lineal (R² = 0.50), lo que confirma que la relación entre descriptores y solubilidad no es puramente lineal — existen interacciones que los modelos de ensamble capturan mejor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLASIFICACION ================= -->
+<section id="clasificacion" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">06 · Modelado supervisado</span>
+      <h2>Clasificación: solubilidad baja, media o alta</h2>
+      <p><code>Solubility</code> se dividió en tres clases por terciles — <strong>Baja</strong> (≤ −3.65), <strong>Media</strong> (−3.65 a −1.69) y <strong>Alta</strong> (&gt; −1.69) — cada una con ~3,327 moléculas, evitando desbalance.</p>
+    </div>
+
+    <div class="grid grid-2 reveal" style="align-items:start;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Modelo</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+          <tbody id="classificationTableBody"><!-- filled by script.js --></tbody>
+        </table>
+      </div>
+      <div class="chart-card" data-explain="classificationF1">
+        <h4>Comparación de F1-score (macro)</h4>
+        <p class="chart-sub">Random Forest lidera con F1 = 0.79</p>
+        <div class="chart-box"><canvas id="chartClfF1"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 reveal" style="margin-top:20px; align-items:center;">
+      <div class="chart-card" data-explain="confusion" style="display:flex; flex-direction:column; align-items:center;">
+        <h4 style="align-self:flex-start;">Matriz de confusión — Random Forest</h4>
+        <p class="chart-sub" style="align-self:flex-start;">Los errores se concentran entre clases adyacentes, no entre extremos.</p>
+        <div class="confusion" id="confusionMatrix" style="margin-top:12px;"><!-- filled by script.js --></div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:var(--mint);"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#06331f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Mejor clasificador: Random Forest</h4>
+        <p>Accuracy = 0.79 · F1-macro = 0.79. La mayoría de los errores ocurre entre categorías vecinas (Baja↔Media, Media↔Alta), consistente con que la solubilidad es en realidad una variable continua dividida artificialmente en tres clases.</p>
+      </div>
+    </div>
+
+    <!-- ---------- SUBSECCIÓN: EL TRUCO DEL KERNEL (SVM) ---------- -->
+    <div class="kernel-block reveal" style="margin-top:56px;">
+      <div class="section-head" style="margin-bottom:26px;">
+        <span class="eyebrow">SVM · kernel RBF</span>
+        <h2 style="font-size:1.5rem;">El truco del kernel: cómo SVM traza fronteras curvas</h2>
+        <p>Uno de los cinco modelos de clasificación usados arriba es <strong>SVM (Support Vector Machine)</strong> con kernel <strong>RBF</strong>. Esta sección explica, paso a paso y en 3D, la idea que lo hace posible.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <p style="font-size:0.95rem;"><strong>La idea en una frase:</strong> cuando dos grupos de puntos no se pueden separar con una línea recta en 2D, a veces sí se pueden separar con un <em>plano</em> si les añadimos una dimensión extra calculada a partir de los datos originales. A eso se le llama <strong>"truco del kernel"</strong> (kernel trick): SVM no dibuja la línea curva directamente, sino que encuentra un plano recto en un espacio con una dimensión más, y ese plano, visto de vuelta en 2D, se ve como una frontera curva.</p>
+      </div>
+
+      <div class="kernel-tabs" role="tablist">
+        <button class="kernel-tab active" data-kernel-set="circles">Ejemplo didáctico (círculos)</button>
+        <button class="kernel-tab" data-kernel-set="chemistry">Datos reales: MolLogP vs TPSA</button>
+      </div>
+
+      <p class="kernel-set-caption" id="kernelSetCaption"></p>
+
+      <div class="grid grid-3 reveal" id="kernelMetrics" style="margin:18px 0 22px;"><!-- filled by script.js --></div>
+
+      <div class="grid grid-2" style="align-items:stretch;">
+        <div class="chart-card" data-explain="kernel2d">
+          <h4>Vista 2D — el problema</h4>
+          <p class="chart-sub">Los colores de fondo muestran qué predice el modelo en cada zona; una frontera recta no alcanza.</p>
+          <div class="chart-box"><canvas id="kernelCanvas2D"></canvas></div>
+        </div>
+        <div class="chart-card" data-explain="kernel3d">
+          <h4>Vista 3D — la solución del kernel</h4>
+          <p class="chart-sub">Arrastra con el mouse para rotar. El plano gris separa las dos clases perfectamente.</p>
+          <div class="chart-box tall" id="kernelPlot3D"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERPRETACION ================= -->
+<section id="interpretacion">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">07 · Interpretabilidad</span>
+      <h2>¿Qué descriptores importan, y por qué?</h2>
+      <p>Importancia de variables del mejor modelo (Random Forest), conectada con su significado químico.</p>
+    </div>
+
+    <div class="grid grid-2 reveal" style="align-items:start;">
+      <div class="chart-card" data-explain="importance">
+        <h4>Importancia relativa de variables</h4>
+        <p class="chart-sub">Random Forest — regresión</p>
+        <div class="chart-box tall"><canvas id="chartImportance"></canvas></div>
+      </div>
+      <div class="grid" id="variableCards" style="gap:14px;"><!-- filled by script.js --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONCLUSIONES ================= -->
+<section id="conclusiones" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">08 · Síntesis</span>
+      <h2>Conclusiones principales</h2>
+      <p>Lo que este pipeline demuestra sobre la relación entre estructura molecular y solubilidad acuosa.</p>
+    </div>
+    <div class="card reveal" id="conclusionsList" style="max-width:820px;"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" style="width:26px;height:26px;">
+            <svg viewBox="0 0 24 24" fill="none" style="width:15px;height:15px;"><path d="M12 2C12 2 5 11.5 5 15.5C5 19.09 8.13 22 12 22C15.87 22 19 19.09 19 15.5C19 11.5 12 2 12 2Z" fill="#0a1d33"/></svg>
+          </span>
+          Solubility<span class="mono" style="color:var(--cyan)">DB</span>
+        </div>
+        <p style="max-width:260px; margin-top:14px; font-size:0.85rem;">Proyecto académico de ciencia de datos aplicada a química computacional.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Referencias</h5>
+        <p>Sorkun, Khetan &amp; Er (2019). AqSolDB — Scientific Data, 6, 143.</p>
+        <p>Cápsula de curación: AqSolDB (Aqueous Solubility Data Curation), Code Ocean.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Secciones</h5>
+        <a href="#dataset">Dataset</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#regresion">Regresión</a>
+        <a href="#clasificacion">Clasificación</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Predicción de Patrones de Solubilidad Molecular</span>
+      <span id="footerYear"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
